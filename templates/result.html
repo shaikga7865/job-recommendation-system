@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jobs for {{ name }} – PathFinder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="results">
+    <header class="results-head">
+      <p class="brand">PathFinder</p>
+      <h1>{{ name }}, these roles fit you best</h1>
+      <p class="profile">
+        {% if qualifications %}<span>{{ qualifications }}</span>{% endif %}
+        <span>{{ skills }}</span>
+      </p>
+    </header>
+
+    {% if jobs %}
+    <ol class="job-list">
+      {% for job in jobs %}
+      <li class="job">
+        <div class="job-top">
+          <div>
+            <h2>{{ job.title }}</h2>
+            <p class="meta">{{ job.level }}{% if job.qualification_fit %} · Your qualification fits{% endif %}</p>
+          </div>
+          <p class="score" aria-label="{{ job.score }} percent match"><strong>{{ job.score }}%</strong> match</p>
+        </div>
+
+        <div class="bar" role="presentation"><span style="width: {{ job.score }}%"></span></div>
+
+        <p class="desc">{{ job.description }}</p>
+
+        <div class="skills">
+          {% if job.matched %}
+          <p class="group-label">Skills you have</p>
+          <ul class="chips have">
+            {% for s in job.matched %}<li>{{ s }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+          {% if job.missing %}
+          <p class="group-label">Skills to learn</p>
+          <ul class="chips learn">
+            {% for s in job.missing %}<li>{{ s }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="empty">No roles matched yet. Add more specific skills, like programming languages, tools or software you use, and try again.</p>
+    {% endif %}
+
+    <a class="back" href="{{ url_for('index') }}">Try another profile</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PathFinder – Job recommendations from your profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="split">
+    <section class="intro">
+      <p class="brand">PathFinder</p>
+      <h1>Tell us what you can do. We'll find where it fits.</h1>
+      <p class="lede">Enter your qualifications and skills. PathFinder compares your profile with {{ job_count }} job roles and ranks the ones that suit you best, with the skills you already have and the ones to learn next.</p>
+    </section>
+
+    <section class="panel">
+      <form method="post" action="{{ url_for('recommend') }}" novalidate>
+        {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" value="{{ form.get('name', '') }}" placeholder="Priya Sharma" autocomplete="name" required>
+
+        <label for="qualifications">Qualifications</label>
+        <input id="qualifications" name="qualifications" type="text" value="{{ form.get('qualifications', '') }}" placeholder="B.Tech in Computer Science">
+        <small>Degrees, diplomas or certifications.</small>
+
+        <label for="skills">Skills</label>
+        <textarea id="skills" name="skills" rows="4" placeholder="Python, SQL, machine learning, Excel" required>{{ form.get('skills', '') }}</textarea>
+        <small>Separate skills with commas.</small>
+
+        <button type="submit">Find my jobs</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
